@@ -33,7 +33,10 @@ def grouped(table, key, value, title, axis, percent=False):
 
 st.sidebar.header("Pelanggan & kampanye")
 upload = st.sidebar.file_uploader("Ganti data analisis",type=["csv","tsv"])
-path = Path(__file__).parent/"data"/"marketing_clean.csv"
+root = Path(__file__).parent
+path = root / "marketing_clean.csv"
+if not path.is_file():
+    path = root / "data" / "marketing_clean.csv"
 try:
     d, log, method, scores = load(upload.getvalue() if upload else path.read_bytes())
 except (ValueError,UnicodeError,pd.errors.ParserError) as e:
